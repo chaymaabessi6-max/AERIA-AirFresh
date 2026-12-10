@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Typographie — Aéria AirFresh
+   Deux familles : Fraunces (display éditorial) + Instrument Sans (texte).
+   ========================================================================== */
+
+@layer base {
+  body {
+    font-family: var(--font-family-sans);
+    font-size: var(--text-base);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-normal);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    font-optical-sizing: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-family-serif);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-tight);
+    letter-spacing: -0.022em;
+    color: var(--color-text-primary);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-display);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-size: var(--text-3xl);
+  }
+
+  h3 {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
+    letter-spacing: -0.015em;
+  }
+
+  h4 {
+    font-family: var(--font-family-sans);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    max-width: 66ch;
+    text-wrap: pretty;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-family-sans);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+
+    &::before {
+      content: '';
+      inline-size: 0.45rem;
+      block-size: 0.45rem;
+      flex-shrink: 0;
+      background-color: currentColor;
+      transform: rotate(45deg);
+    }
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    max-width: 48ch;
+  }
+
+  /* Chiffres éditoriaux : alignés, jamais dansants */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

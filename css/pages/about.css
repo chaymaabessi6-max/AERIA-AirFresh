@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Page À propos (BEM) — Aéria AirFresh
+   ========================================================================== */
+
+@layer pages {
+  .editorial-quote {
+    position: relative;
+    padding: clamp(var(--space-6), 4vw, var(--space-10));
+    border-inline-start: 3px solid var(--color-accent);
+    background-color: var(--color-surface);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    box-shadow: var(--shadow-xs);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: var(--space-4);
+      inset-inline-end: var(--space-4);
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      background-color: var(--color-secondary-soft);
+      opacity: 0.25;
+      mask-image: var(--pattern-zellige);
+      mask-size: 2.5rem 2.5rem;
+    }
+
+    & blockquote {
+      font-family: var(--font-family-serif);
+      font-size: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--color-text-primary);
+      text-wrap: balance;
+    }
+
+    & figcaption {
+      margin-block-start: var(--space-3);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+  }
+
+  .value-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-block-start: 2px solid var(--color-secondary-soft);
+    transition:
+      transform var(--duration-base) var(--ease-botanical),
+      box-shadow var(--duration-base) var(--ease-botanical);
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
+  .value-card__number {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.4rem;
+    block-size: 2.75rem;
+    border-radius: var(--radius-arch-sm);
+    background-color: var(--color-surface-sage);
+    font-family: var(--font-family-serif);
+    font-size: var(--text-lg);
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .commitments-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .commitment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .commitment-item__icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.75rem;
+    border-radius: var(--radius-arch-sm);
+    background-color: var(--color-surface-sage);
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+}

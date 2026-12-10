@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Design Tokens — Aéria AirFresh
+   Niveau 1 : Tokens fondamentaux (valeurs brutes du système)
+   Niveau 2 : Tokens sémantiques (usage dans les composants & thèmes)
+
+   Direction artistique : « chaux & azur » — un intérieur tunisien contemporain.
+   Sable de chaux, bleu de Nabeul, terre cuite et olive composent une palette
+   méditerranéenne, loin des dégradés beige génériques des templates.
+   ========================================================================== */
+
+@layer tokens {
+  :root {
+    /* ----------------------------------------------------------------------
+       Niveau 1 : Tokens fondamentaux
+       ---------------------------------------------------------------------- */
+
+    /* Sable de chaux (murs chaulés, lin, papier) */
+    --palette-sable-50: #fbf7ef;
+    --palette-sable-100: #f4ecdd;
+    --palette-sable-200: #e8dac4;
+    --palette-sable-300: #d6c2a2;
+    --palette-sable-400: #c2a985;
+
+    /* Olive (feuillage, huile, céramique mate) */
+    --palette-olive-100: #ecefe0;
+    --palette-olive-200: #d8dfc6;
+    --palette-olive-400: #8b9571;
+    --palette-olive-600: #5b6a45;
+    --palette-olive-700: #46533a;
+
+    /* Azur de Nabeul (boiseries, zellige, profondeur) */
+    --palette-azur-200: #cadfe7;
+    --palette-azur-300: #a4c6d4;
+    --palette-azur-500: #2f7a9a;
+    --palette-azur-700: #1d5570;
+    --palette-azur-800: #173f54;
+    --palette-azur-900: #102f40;
+    --palette-azur-950: #0a1e2a;
+
+    /* Terre cuite (poterie de Nabeul, épices, ambre) */
+    --palette-terre-300: #e0b69c;
+    --palette-terre-500: #b9653c;
+    --palette-terre-700: #8a4526;
+
+    /* Encre bleu-noir (texte) */
+    --palette-ink-900: #182830;
+    --palette-ink-700: #3b4b52;
+    --palette-ink-500: #5a696f;
+    --palette-ink-300: #9ca8ac;
+
+    /* États */
+    --palette-danger-light: #a8322a;
+    --palette-danger-dark: #f2a19a;
+    --palette-success-light: #2f5d43;
+    --palette-success-dark: #94d3ab;
+
+    /* Typographies : deux familles maximum (display + texte) */
+    --font-family-serif: 'Fraunces', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-family-sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+    /* Échelle typographique fluide */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    --text-2xl: clamp(1.5rem, 1.25rem + 1.1vw, 2.125rem);
+    --text-3xl: clamp(1.875rem, 1.45rem + 1.8vw, 2.875rem);
+    --text-display: clamp(2.5rem, 1.65rem + 3.4vw, 4.75rem);
+
+    /* Graisses & interlignages */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+    --weight-bold: 700;
+
+    --leading-tight: 1.06;
+    --leading-snug: 1.3;
+    --leading-normal: 1.6;
+    --leading-relaxed: 1.75;
+
+    /* Espacements (échelle 4px/8px) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+
+    /* Rayons — dont les arcs mauresques, signature de la marque */
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.375rem;
+    --radius-pill: 9999px;
+    --radius-arch-lg: 16rem 16rem var(--radius-md) var(--radius-md);
+    --radius-arch-md: 7rem 7rem var(--radius-sm) var(--radius-sm);
+    --radius-arch-sm: 999px 999px 0.35rem 0.35rem;
+
+    /* Ombres */
+    --shadow-xs: 0 1px 2px rgb(24 40 48 / 0.06);
+    --shadow-sm: 0 6px 18px rgb(24 40 48 / 0.07);
+    --shadow-md: 0 16px 38px rgb(24 40 48 / 0.1);
+    --shadow-lg: 0 28px 60px rgb(24 40 48 / 0.16);
+
+    /* Transitions */
+    --duration-fast: 160ms;
+    --duration-base: 260ms;
+    --duration-slow: 450ms;
+    --ease-botanical: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Dimensions de mise en page */
+    --container-max: 80rem;
+    --container-narrow: 54rem;
+    --header-height: 4.75rem;
+
+    /* Motif décoratif zellige (masque sans couleur, recoloré par le thème) */
+    --pattern-zellige: url('../../assets/icons/motif-zellige.svg');
+
+    /* ----------------------------------------------------------------------
+       Niveau 2 : Tokens sémantiques — Thème clair (par défaut)
+       ---------------------------------------------------------------------- */
+    --color-background: var(--palette-sable-50);
+    --color-background-alt: var(--palette-sable-100);
+    --color-surface: #fffdf8;
+    --color-surface-muted: var(--palette-sable-100);
+    --color-surface-sage: var(--palette-olive-100);
+
+    --color-text-primary: var(--palette-ink-900);
+    --color-text-secondary: var(--palette-ink-700);
+    --color-text-muted: var(--palette-ink-500);
+    --color-text-inverse: var(--palette-sable-50);
+
+    --color-primary: var(--palette-azur-800);
+    --color-primary-hover: var(--palette-azur-900);
+    --color-on-primary: var(--palette-sable-50);
+
+    --color-secondary: var(--palette-olive-600);
+    --color-secondary-soft: var(--palette-olive-400);
+    --color-accent: var(--palette-terre-700);
+    --color-accent-warm: var(--palette-terre-500);
+
+    --color-border: var(--palette-sable-200);
+    --color-border-strong: var(--palette-sable-300);
+    --color-focus-ring: var(--palette-azur-700);
+
+    --color-danger: var(--palette-danger-light);
+    --color-success: var(--palette-success-light);
+
+    /* Tokens composants */
+    --header-background: rgb(251 247 239 / 0.9);
+    --header-border: var(--color-border);
+
+    --button-background: var(--color-primary);
+    --button-background-hover: var(--color-primary-hover);
+    --button-text: var(--color-on-primary);
+
+    --button-secondary-bg: transparent;
+    --button-secondary-bg-hover: var(--palette-sable-100);
+    --button-secondary-text: var(--color-primary);
+    --button-secondary-border: var(--color-primary);
+
+    --card-background: var(--color-surface);
+    --card-border: var(--color-border);
+    --card-media-bg: var(--palette-sable-100);
+
+    --badge-background: var(--palette-sable-100);
+    --badge-text: var(--palette-azur-800);
+    --badge-accent-bg: var(--palette-azur-800);
+    --badge-accent-text: var(--palette-sable-50);
+
+    --input-background: var(--color-surface);
+    --input-border: var(--palette-sable-300);
+    --input-text: var(--color-text-primary);
+    --input-placeholder: var(--palette-ink-500);
+
+    color-scheme: light;
+  }
+
+  /* ------------------------------------------------------------------------
+     Niveau 2 : Surcharges sémantiques — Thème sombre (nuit de Sfax)
+     ------------------------------------------------------------------------ */
+  :root[data-theme='dark'] {
+    --color-background: var(--palette-azur-950);
+    --color-background-alt: #0e2632;
+    --color-surface: #12303c;
+    --color-surface-muted: #173945;
+    --color-surface-sage: #1b343a;
+
+    --color-text-primary: #f4ecdd;
+    --color-text-secondary: #d6cdbe;
+    --color-text-muted: #b3ab9b;
+    --color-text-inverse: var(--palette-azur-950);
+
+    --color-primary: #a9c8d6;
+    --color-primary-hover: #cfe0e8;
+    --color-on-primary: var(--palette-azur-950);
+
+    --color-secondary: #b7c39c;
+    --color-secondary-soft: #8b9571;
+    --color-accent: #e3a782;
+    --color-accent-warm: #d79168;
+
+    --color-border: #26414c;
+    --color-border-strong: #3a5d69;
+    --color-focus-ring: #cfe0e8;
+
+    --color-danger: var(--palette-danger-dark);
+    --color-success: var(--palette-success-dark);
+
+    --header-background: rgb(10 30 42 / 0.9);
+    --header-border: var(--color-border);
+
+    --button-background: var(--color-primary);
+    --button-background-hover: var(--color-primary-hover);
+    --button-text: var(--color-on-primary);
+
+    --button-secondary-bg: transparent;
+    --button-secondary-bg-hover: #1a3a46;
+    --button-secondary-text: var(--color-text-primary);
+    --button-secondary-border: var(--color-border-strong);
+
+    --card-background: var(--color-surface);
+    --card-border: var(--color-border);
+    --card-media-bg: #173945;
+
+    --badge-background: #1e3b45;
+    --badge-text: #e2ecef;
+    --badge-accent-bg: #a9c8d6;
+    --badge-accent-text: var(--palette-azur-950);
+
+    --input-background: #0f2a35;
+    --input-border: var(--color-border-strong);
+    --input-text: var(--color-text-primary);
+    --input-placeholder: #a7a092;
+
+    --shadow-sm: 0 6px 20px rgb(0 0 0 / 0.32);
+    --shadow-md: 0 16px 38px rgb(0 0 0 / 0.42);
+    --shadow-lg: 0 28px 60px rgb(0 0 0 / 0.52);
+
+    color-scheme: dark;
+  }
+}
