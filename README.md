@@ -105,12 +105,19 @@ Les modules ES6 (`type="module"`) et `fetch()` vers `products.json` nécessitent
 
 ```bash
 cd Aeria-AirFresh
-python -m http.server 8080
+python -m http.server 8090
 ```
 
-Ouvrir ensuite [http://127.0.0.1:8080/index.html](http://127.0.0.1:8080/index.html).
+Ouvrir ensuite [http://localhost:8090/index.html](http://localhost:8090/index.html).
 
-### Option 2 — Extension VS Code *Live Server*
+### Option 2 — Lancer avec VS Code (F5)
+
+1. Ouvrir **le dossier `Aeria-AirFresh`** comme racine du workspace.
+2. Appuyer sur **F5** → **« Lancer Aéria AirFresh (serveur local 8090) »**.
+
+La tâche `serveur-local` démarre le serveur puis Chrome s'ouvre sur l'accueil. Configuration fournie dans `.vscode/tasks.json` et `.vscode/launch.json`.
+
+### Option 3 — Extension VS Code *Live Server*
 
 1. Ouvrir le dossier `Aeria-AirFresh` dans VS Code.
 2. Clic droit sur `index.html` → **Open with Live Server**.

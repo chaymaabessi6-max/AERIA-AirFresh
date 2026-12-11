@@ -42,6 +42,8 @@
 
 Toutes les captures ci-dessous ont été réalisées sur le serveur HTTP local de test après résolution des anomalies responsive :
 
+![Vue d'ensemble des cinq pages du site Aéria AirFresh](./captures/apercu-pages.png)
+
 ### Mode clair — Desktop (`1440×900`)
 
 ![Page d'accueil Aéria AirFresh en mode clair desktop](./captures/desktop-home-light.png)
